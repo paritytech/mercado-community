@@ -268,8 +268,8 @@ importers:
         specifier: ^5.7.2
         version: 5.9.3
       ws:
-        specifier: ^8.20.0
-        version: 8.21.0
+        specifier: ^8.23.0
+        version: 8.23.1
 
   packages/contracts:
     dependencies:
@@ -3323,6 +3323,9 @@ packages:
   '@smithy/core@3.24.5':
     resolution: {integrity: sha512-Kt8phUg45M15EjhYAbZ+fFikYneijLu9Liugz8ZsYz2i8j0hzGv27LWKpEHYRfvj+LyCOSijpcR/2i8RouV+cA==}
     engines: {node: '>=18.0.0'}
+    deprecated: |-
+      Deprecated due to a bug in custom logger data redaction. Upgrade to the latest version. If you used a custom logger with this
+        version, review your logs and rotate any credentials or other secrets. See https://github.com/aws/aws-sdk-js-v3/issues/8393.
 
   '@smithy/credential-provider-imds@4.3.6':
     resolution: {integrity: sha512-tHhdiWZfG1ZIh2YcRfPJmY2gHcBmqbAzqm3ER4TIDFYsSEqTD5tICT7cgQ/kI8LRakxp12myOYyK68XPn7MnHw==}
@@ -4945,6 +4948,7 @@ packages:
   eslint@9.39.4:
     resolution: {integrity: sha512-XoMjdBOwe/esVgEvLmNsD3IRHkm7fbKIUGvrleloJXUZgDHig2IPWNniv+GwjyJXzuNqVjlr5+4yVUZjycJwfQ==}
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
+    deprecated: This version is no longer supported. Please see https://eslint.org/version-support for other options.
     hasBin: true
     peerDependencies:
       jiti: '*'
@@ -7404,6 +7408,9 @@ packages:
   tslib@2.8.1:
     resolution: {integrity: sha512-oJFu94HQb+KVduSUQL7wnpmqnfmLsOA/nAh6b6EH0wCEoK0/mPeXU6c3wKDV83MkOuHPRHtSXKKU99IBazS/2w==}
 
+  tslib@2.9.1:
+    resolution: {integrity: sha512-a4Ux9VKuIMHsOS7ENbEq6hK2ZGYIT27Rtl0E4eD9KqwxhKiQeMZE/9xb3IdYwWaSOyIBQLExhQgXDTYoiCxnWA==}
+
   tsort@0.0.1:
     resolution: {integrity: sha512-Tyrf5mxF8Ofs1tNoxA13lFeZ2Zrbd6cKbuH3V+MQ5sb6DtBj5FjrXVsRWT8YvNAQTqNoz66dz1WsbigI22aEnw==}
 
@@ -7923,8 +7930,8 @@ packages:
     resolution: {integrity: sha512-uMQTubF/vcu+Wd0b5BGtDmiXePd/+44hUWQz2nZPbs92/BnxRo74tqs+hqDo12RLiEd+CXFKUwxvvIZvtt34Jw==}
     engines: {node: '>=18'}
 
-  ws@7.5.11:
-    resolution: {integrity: sha512-zS54Oen9bITtp7kp2XM3AydrCIq1D+HwJOuH+c+e4LfpL/lotP5osijd+UoMnxwAam1GN8R4KtLAyIrIcBNpiA==}
+  ws@7.5.14:
+    resolution: {integrity: sha512-u9Oi2nQ8SZnTUAf6spLLKF5TyqoG3Nbbrd4ai6Sjo4P24bycDewhQqtNMIg4bFpnpH/TD4qk4IuAVhT0HIIqug==}
     engines: {node: '>=8.3.0'}
     peerDependencies:
       bufferutil: ^4.0.1
@@ -7973,6 +7980,18 @@ packages:
 
   ws@8.21.0:
     resolution: {integrity: sha512-Vsp28b7DRcimFQvrqu2Wek3z1iYxDCWqHYB8Qsnk/S4RfaCQzPGPyBNuVjJV3cd6UiKtUtp6sNM77gWvzcCH+g==}
+    engines: {node: '>=10.0.0'}
+    peerDependencies:
+      bufferutil: ^4.0.1
+      utf-8-validate: '>=5.0.2'
+    peerDependenciesMeta:
+      bufferutil:
+        optional: true
+      utf-8-validate:
+        optional: true
+
+  ws@8.23.1:
+    resolution: {integrity: sha512-1rzWDSN0NOi3tpwgHsQExjWRoKUGtjCkJ2gZRaaRtzhYLboMytOI9pj9PU7yCgY37auqdd4OyLofZDbkeuZmPA==}
     engines: {node: '>=10.0.0'}
     peerDependencies:
       bufferutil: ^4.0.1
@@ -9598,7 +9617,7 @@ snapshots:
       jscodeshift: 17.3.0
       picocolors: 1.1.1
       semver: 7.7.4
-      ws: 8.21.0
+      ws: 8.23.1
     transitivePeerDependencies:
       - '@babel/preset-env'
       - '@microsoft/api-extractor'
@@ -10138,7 +10157,7 @@ snapshots:
     dependencies:
       '@polkadot-api/json-rpc-provider': 0.2.0
       '@polkadot-api/json-rpc-provider-proxy': 0.2.4
-      ws: 8.21.0
+      ws: 8.23.1
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
@@ -10148,7 +10167,7 @@ snapshots:
       '@polkadot-api/json-rpc-provider': 0.2.0
       '@polkadot-api/json-rpc-provider-proxy': 0.2.8
       '@types/ws': 8.18.1
-      ws: 8.21.0
+      ws: 8.23.1
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
@@ -10180,7 +10199,7 @@ snapshots:
       '@polkadot/types-augment': 16.5.4
       '@polkadot/types-codec': 16.5.4
       '@polkadot/util': 14.0.3
-      tslib: 2.8.1
+      tslib: 2.9.1
     transitivePeerDependencies:
       - bufferutil
       - supports-color
@@ -10192,7 +10211,7 @@ snapshots:
       '@polkadot/types': 16.5.4
       '@polkadot/util': 14.0.3
       rxjs: 7.8.2
-      tslib: 2.8.1
+      tslib: 2.9.1
     transitivePeerDependencies:
       - bufferutil
       - supports-color
@@ -10209,7 +10228,7 @@ snapshots:
       '@polkadot/util': 14.0.3
       '@polkadot/util-crypto': 14.0.3(@polkadot/util@14.0.3)
       rxjs: 7.8.2
-      tslib: 2.8.1
+      tslib: 2.9.1
     transitivePeerDependencies:
       - bufferutil
       - supports-color
@@ -10233,7 +10252,7 @@ snapshots:
       '@polkadot/util-crypto': 14.0.3(@polkadot/util@14.0.3)
       eventemitter3: 5.0.4
       rxjs: 7.8.2
-      tslib: 2.8.1
+      tslib: 2.9.1
     transitivePeerDependencies:
       - bufferutil
       - supports-color
@@ -10271,7 +10290,7 @@ snapshots:
       '@polkadot/types': 16.5.4
       '@polkadot/types-codec': 16.5.4
       '@polkadot/util': 14.0.3
-      tslib: 2.8.1
+      tslib: 2.9.1
     transitivePeerDependencies:
       - bufferutil
       - supports-color
@@ -10284,7 +10303,7 @@ snapshots:
       '@polkadot/types': 16.5.4
       '@polkadot/util': 14.0.3
       rxjs: 7.8.2
-      tslib: 2.8.1
+      tslib: 2.9.1
     transitivePeerDependencies:
       - bufferutil
       - supports-color
@@ -10303,7 +10322,7 @@ snapshots:
       eventemitter3: 5.0.4
       mock-socket: 9.3.1
       nock: 13.5.6
-      tslib: 2.8.1
+      tslib: 2.9.1
     optionalDependencies:
       '@substrate/connect': 0.8.11
     transitivePeerDependencies:
@@ -10337,7 +10356,7 @@ snapshots:
       '@polkadot/types': 16.5.4
       '@polkadot/types-codec': 16.5.4
       '@polkadot/util': 14.0.3
-      tslib: 2.8.1
+      tslib: 2.9.1
 
   '@polkadot/types-augment@16.5.6':
     dependencies:
@@ -10350,7 +10369,7 @@ snapshots:
     dependencies:
       '@polkadot/util': 14.0.3
       '@polkadot/x-bigint': 14.0.3
-      tslib: 2.8.1
+      tslib: 2.9.1
 
   '@polkadot/types-codec@16.5.6':
     dependencies:
@@ -10362,7 +10381,7 @@ snapshots:
     dependencies:
       '@polkadot/types-codec': 16.5.4
       '@polkadot/util': 14.0.3
-      tslib: 2.8.1
+      tslib: 2.9.1
 
   '@polkadot/types-create@16.5.6':
     dependencies:
@@ -10377,12 +10396,12 @@ snapshots:
       '@polkadot/types-codec': 16.5.4
       '@polkadot/types-create': 16.5.4
       '@polkadot/util': 14.0.3
-      tslib: 2.8.1
+      tslib: 2.9.1
 
   '@polkadot/types-support@16.5.4':
     dependencies:
       '@polkadot/util': 14.0.3
-      tslib: 2.8.1
+      tslib: 2.9.1
 
   '@polkadot/types-support@16.5.6':
     dependencies:
@@ -10398,7 +10417,7 @@ snapshots:
       '@polkadot/util': 14.0.3
       '@polkadot/util-crypto': 14.0.3(@polkadot/util@14.0.3)
       rxjs: 7.8.2
-      tslib: 2.8.1
+      tslib: 2.9.1
 
   '@polkadot/types@16.5.6':
     dependencies:
@@ -10515,7 +10534,7 @@ snapshots:
     dependencies:
       '@polkadot/x-global': 14.0.3
       tslib: 2.8.1
-      ws: 8.21.0
+      ws: 8.23.1
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
@@ -11739,7 +11758,7 @@ snapshots:
       recast: 0.23.11
       semver: 7.7.4
       util: 0.12.5
-      ws: 8.21.0
+      ws: 8.23.1
     optionalDependencies:
       prettier: 3.8.1
     transitivePeerDependencies:
@@ -14088,7 +14107,7 @@ snapshots:
       tsort: 0.0.1
       undici: 5.29.0
       uuid: 8.3.2
-      ws: 7.5.11
+      ws: 7.5.14
     optionalDependencies:
       ts-node: 10.9.2(@types/node@20.19.41)(typescript@5.9.3)
       typescript: 5.9.3
@@ -15904,7 +15923,7 @@ snapshots:
 
   smoldot@2.0.26:
     dependencies:
-      ws: 8.21.0
+      ws: 8.23.1
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
@@ -15912,21 +15931,21 @@ snapshots:
 
   smoldot@2.0.36:
     dependencies:
-      ws: 8.21.0
+      ws: 8.23.1
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
 
   smoldot@2.0.40:
     dependencies:
-      ws: 8.21.0
+      ws: 8.23.1
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
 
   smoldot@3.1.4:
     dependencies:
-      ws: 8.21.0
+      ws: 8.23.1
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
@@ -16384,6 +16403,8 @@ snapshots:
   tslib@2.7.0: {}
 
   tslib@2.8.1: {}
+
+  tslib@2.9.1: {}
 
   tsort@0.0.1: {}
 
@@ -16917,7 +16938,7 @@ snapshots:
       type-fest: 4.41.0
       write-json-file: 6.0.0
 
-  ws@7.5.11: {}
+  ws@7.5.14: {}
 
   ws@8.17.1: {}
 
@@ -16926,6 +16947,8 @@ snapshots:
   ws@8.20.1: {}
 
   ws@8.21.0: {}
+
+  ws@8.23.1: {}
 
   xml-naming@0.1.0: {}
 
